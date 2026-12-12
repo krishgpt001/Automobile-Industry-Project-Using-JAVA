@@ -3,6 +3,7 @@ package com.krishmotors.pricing;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -56,13 +57,17 @@ public class PriceQuote {
     return validUntil ;
   }
   public List<Accessory> getAccessories(){
-    return accessories ;
+    return Collections.unmodifiableList(accessories) ;
   }
   public List<Discount> getDiscounts(){
-    return discounts ;
+    return Collections.unmodifiableList(discounts) ;
   }
   
   // Methods
+  public boolean isExpired(){
+    return LocalDate.now().isAfter(validUntil);
+  }
+
   public void addAccessory(Accessory accessory){
     if(accessory == null){
       throw new IllegalArgumentException("Accessory cannot be null");
@@ -72,6 +77,9 @@ public class PriceQuote {
   public void addDiscount(Discount discount){
     if(discount == null){
       throw new IllegalArgumentException("Discount cannot be null");
+    }
+    if(!discount.isValidOn(LocalDate.now())){
+      throw new IllegalArgumentException("Discount "+discount.getDiscountId()+" is not valid today");
     }
     this.discounts.add(discount) ;
   }

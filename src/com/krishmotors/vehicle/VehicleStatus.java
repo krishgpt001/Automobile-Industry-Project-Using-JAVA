@@ -6,4 +6,4 @@ public enum VehicleStatus {
     SOLD,
     IN_TRANSIT,
     UNDER_MAINTENANCE
-}
+}

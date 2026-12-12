@@ -9,6 +9,9 @@ public class Dimensions {
   
   // Constructor
   public Dimensions(double length, double width, double height, double wheelBase, double groundClearance) {
+    if(length <= 0 || width <= 0 || height <= 0 || wheelBase <= 0 || groundClearance <= 0){
+      throw new IllegalArgumentException("All dimensions must be greater than zero");
+    }
     this.length = length;
     this.width = width;
     this.height = height;

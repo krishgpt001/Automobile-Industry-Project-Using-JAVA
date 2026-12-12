@@ -7,6 +7,12 @@ public class HybridPowertrain extends Powertrain{
   // Constructor
   public HybridPowertrain(String powertrainId, String powertrainName, int horsepower, int torque, FuelType fuelType, InternalCombustionPowertrain combustionPowertrain, ElectricPowertrain electricPowertrain) {
     super(powertrainId, powertrainName, horsepower, torque, fuelType);
+    if(combustionPowertrain == null){
+      throw new IllegalArgumentException("Combustion powertrain cannot be null");
+    }
+    if(electricPowertrain == null){
+      throw new IllegalArgumentException("Electric powertrain cannot be null");
+    }
     this.combustionPowertrain = combustionPowertrain;
     this.electricPowertrain = electricPowertrain;
   }

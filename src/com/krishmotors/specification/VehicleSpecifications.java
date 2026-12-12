@@ -5,8 +5,17 @@ public class VehicleSpecifications {
   private Performance performance ;
   private SafetyFeatures safetyFeatures ;
   
-  // Constructors
+  // Constructor
   public VehicleSpecifications(Dimensions dimensions, Performance performance, SafetyFeatures safetyFeatures) {
+    if(dimensions == null){
+      throw new IllegalArgumentException("Dimensions cannot be null");
+    }
+    if(performance == null){
+      throw new IllegalArgumentException("Performance cannot be null");
+    }
+    if(safetyFeatures == null){
+      throw new IllegalArgumentException("Safety features cannot be null");
+    }
     this.dimensions = dimensions;
     this.performance = performance;
     this.safetyFeatures = safetyFeatures;

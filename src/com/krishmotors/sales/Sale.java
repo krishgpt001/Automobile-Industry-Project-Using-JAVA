@@ -7,6 +7,7 @@ import com.krishmotors.payment.Payment;
 import com.krishmotors.payment.PaymentStatus;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Sale {
@@ -19,6 +20,18 @@ public class Sale {
   
   // Constructor
   public Sale(String saleId, Customer customer, Vehicle vehicle, PriceBreakdown priceBreakdown) {
+    if(saleId == null || saleId.isBlank()){
+      throw new IllegalArgumentException("Sale Id cannot be blank");
+    }
+    if(customer == null){
+      throw new IllegalArgumentException("Customer cannot be null");
+    }
+    if(vehicle == null){
+      throw new IllegalArgumentException("Vehicle cannot be null");
+    }
+    if(priceBreakdown == null){
+      throw new IllegalArgumentException("Price breakdown cannot be null");
+    }
     this.saleId = saleId;
     this.customer = customer;
     this.vehicle = vehicle;
@@ -44,9 +57,10 @@ public class Sale {
     return saleDate ;
   }
   public List<Payment> getPayments(){
-    return payments;
+    return Collections.unmodifiableList(payments);
   }
 
+  // Methods
   public void addPayment(Payment payment){
     if(payment == null){
       throw new IllegalArgumentException("payment cannot be null");

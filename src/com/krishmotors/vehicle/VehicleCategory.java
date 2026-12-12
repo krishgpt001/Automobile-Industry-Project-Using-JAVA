@@ -9,4 +9,4 @@ public enum VehicleCategory {
     MPV,
     PICKUP,
     MOTORCYCLE
-}
+}

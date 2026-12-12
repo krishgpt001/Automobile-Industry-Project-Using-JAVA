@@ -1,5 +1,7 @@
 package com.krishmotors.pricing;
 
+import com.krishmotors.exception.InvalidPriceException;
+
 public class PricingService {
   private PricingCalculator pricingCalculator;
   private Tax tax;
@@ -28,11 +30,17 @@ public class PricingService {
     this.insurance = insurance;
   }
   
-  public PriceBreakdown generateBreakdown(PriceQuote quote){
+  public PriceBreakdown generateBreakdown(PriceQuote quote) throws InvalidPriceException {
+    if(quote == null){
+      throw new IllegalArgumentException("Quote cannot be null");
+    }
     double basePrice = pricingCalculator.getBasePrice(quote);
     double accessoriesTotal = pricingCalculator.calculateAccessoryTotal(quote);
     double discountTotal = pricingCalculator.calculateDiscountTotal(quote);
     double taxableAmount = pricingCalculator.calculateTaxableAmount(quote);
+    if(taxableAmount <= 0){
+      throw new InvalidPriceException("Discounts ("+discountTotal+") cannot cover the full price of the vehicle and accessories");
+    }
     double gst = tax.calculateTax(taxableAmount);
     double registrationFees = registrationCharge.calculateCharge(taxableAmount);
     double insuranceAmount = insurance.getPremiumAmount();

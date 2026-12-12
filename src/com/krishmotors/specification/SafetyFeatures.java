@@ -10,6 +10,9 @@ public class SafetyFeatures {
  
  // Constructor
  public SafetyFeatures(int airbagCount, boolean abs, boolean tractionControl, boolean electronicStabilityControl, boolean parkingSensors, boolean rearCamera) {
+  if(airbagCount < 0){
+    throw new IllegalArgumentException("Airbag count cannot be negative");
+  }
   this.airbagCount = airbagCount;
   this.abs = abs;
   this.tractionControl = tractionControl;

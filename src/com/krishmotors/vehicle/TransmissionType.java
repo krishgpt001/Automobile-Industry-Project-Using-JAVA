@@ -5,4 +5,4 @@ public enum TransmissionType {
     AUTOMATIC,
     CVT,
     DCT
-}
+}

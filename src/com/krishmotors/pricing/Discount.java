@@ -26,7 +26,7 @@ public class Discount {
       throw new IllegalArgumentException("Discount value cannot be negative");
     }
     if (type == DiscountType.PERCENTAGE && value >= 100) {
-      throw new IllegalArgumentException("Percentage discount cannot exceed 100");
+      throw new IllegalArgumentException("Percentage discount must be below 100");
     }
     if(validFrom == null || validUntil == null){
       throw new IllegalArgumentException("Discount dates cannot be null");

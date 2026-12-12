@@ -13,6 +13,15 @@ public class InventoryItem {
 
   // Constructor
   public InventoryItem(Vehicle vehicle, String location, double sellingPrice) {
+    if(vehicle == null){
+      throw new IllegalArgumentException("Vehicle cannot be null");
+    }
+    if(location == null || location.isBlank()){
+      throw new IllegalArgumentException("Location cannot be blank");
+    }
+    if(sellingPrice < 0){
+      throw new IllegalArgumentException("Selling price cannot be negative");
+    }
     this.vehicle = vehicle;
     this.location = location;
     this.sellingPrice = sellingPrice;

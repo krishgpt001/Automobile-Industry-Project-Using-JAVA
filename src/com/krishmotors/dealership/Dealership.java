@@ -1,6 +1,7 @@
 package com.krishmotors.dealership;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,44 +16,47 @@ public class Dealership {
   private List<Salesperson> salespersons;
   
   // Constructor
-	public Dealership(String dealershipId, String name, Address address) {
-		if(dealershipId == null || dealershipId.isBlank()){
-      throw new IllegalArgumentException("Dealership Id cannot be null");
+  public Dealership(String dealershipId, String name, Address address) {
+    if(dealershipId == null || dealershipId.isBlank()){
+      throw new IllegalArgumentException("Dealership Id cannot be blank");
     }
-		if(name == null || name.isBlank()){
-      throw new IllegalArgumentException("Name cannot be null");
+    if(name == null || name.isBlank()){
+      throw new IllegalArgumentException("Name cannot be blank");
     }
-		if(address == null){
+    if(address == null){
       throw new IllegalArgumentException("Address cannot be null");
     }
     this.dealershipId = dealershipId;
-		this.name = name;
-		this.address = address;
-		this.inventory = new Inventory();
-    salespersons = new ArrayList<>();
+    this.name = name;
+    this.address = address;
+    this.inventory = new Inventory();
+    this.salespersons = new ArrayList<>();
   }
 
   // Getters
-	public String getDealershipId() {
-		return dealershipId;
-	}
-	public String getName() {
-		return name;
-	}
-	public Address getAddress() {
-		return address;
-	}
-	public Inventory getInventory() {
-		return inventory;
-	}
-	public List<Salesperson> getSalespersons() {
-		return salespersons;
-	}
+  public String getDealershipId() {
+    return dealershipId;
+  }
+  public String getName() {
+    return name;
+  }
+  public Address getAddress() {
+    return address;
+  }
+  public Inventory getInventory() {
+    return inventory;
+  }
+  public List<Salesperson> getSalespersons() {
+    return Collections.unmodifiableList(salespersons);
+  }
 
   // Methods
   public void addSalesperson(Salesperson salesperson){
     if(salesperson == null){
       throw new IllegalArgumentException("Salesperson cannot be null");
+    }
+    if(findSalesperson(salesperson.getEmployeeId()).isPresent()){
+      throw new IllegalArgumentException("Salesperson with ID "+salesperson.getEmployeeId()+" already exists");
     }
     salespersons.add(salesperson);
   }

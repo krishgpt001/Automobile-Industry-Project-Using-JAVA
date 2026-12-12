@@ -14,6 +14,27 @@ public class VehicleVariant {
   
   // Constructor
   public VehicleVariant(String variantId, String variantName, String description, Powertrain powertrain, TransmissionType transmissionType, VehicleSpecifications specifications,VehicleModel model ,  double basePrice) {
+    if(variantId == null || variantId.isBlank()){
+      throw new IllegalArgumentException("Variant Id cannot be blank");
+    }
+    if(variantName == null || variantName.isBlank()){
+      throw new IllegalArgumentException("Variant name cannot be blank");
+    }
+    if(powertrain == null){
+      throw new IllegalArgumentException("Powertrain cannot be null");
+    }
+    if(transmissionType == null){
+      throw new IllegalArgumentException("Transmission type cannot be null");
+    }
+    if(specifications == null){
+      throw new IllegalArgumentException("Specifications cannot be null");
+    }
+    if(model == null){
+      throw new IllegalArgumentException("Model cannot be null");
+    }
+    if(basePrice <= 0){
+      throw new IllegalArgumentException("Base price must be greater than zero");
+    }
     this.variantId = variantId;
     this.variantName = variantName;
     this.description = description;
